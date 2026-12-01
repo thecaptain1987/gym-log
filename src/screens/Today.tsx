@@ -15,7 +15,9 @@ export function Today({ onRest, onSettings }: { onRest: (secs: number) => void; 
   const active = useLiveQuery(async () => (await db.sessions.where('status').equals('active').first()) ?? null, [])
   const [summaryId, setSummaryId] = useState<number | null>(null)
   const activeId = active ? active.id : active
-  useEffect(() => window.scrollTo(0, 0), [activeId])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [activeId])
   if (active === undefined) return null
   return (
     <>
